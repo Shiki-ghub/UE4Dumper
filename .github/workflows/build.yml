@@ -1,0 +1,23 @@
+name: Build ue4dumper
+on:
+  workflow_dispatch:
+  push:
+    branches: [master, main]
+    paths: ['jni/**', '.github/workflows/build.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          NDK="${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}"
+          "$NDK/ndk-build"
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest libs/arm64-v8a/ue4dumper64 libs/armeabi-v7a/ue4dumper --title "ue4dumper latest" --notes "Auto build ${{ github.sha }}"
