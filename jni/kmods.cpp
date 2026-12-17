@@ -4,9 +4,10 @@
 
 using namespace std;
 
-const char *short_options = "hlrfnsabcdevi:j:p:o:g:u:w:";
+const char *short_options = "hlrfnsabcdevik:j:p:o:g:u:w:";
 const struct option long_options[] = {
         {"help",       no_argument,       nullptr, 'h'},
+        {"libname",    required_argument, nullptr, 'k'},
         {"lib",        no_argument,       nullptr, 'l'},
         {"raw",        no_argument,       nullptr, 'r'},
         {"fast",       no_argument,       nullptr, 'f'},
@@ -34,6 +35,7 @@ void Usage() {
     printf("Dump Lib libUE4.so from Memory of Game Process and Generate structure SDK for UE4 Engine\n");
     printf("Tested on PUBG Mobile Series and Other UE4 Based Games\n");
     printf(" Options:\n");
+    printf("  --libname(Optional) <libName>       Library Name in Memory(Default: libUE4.so)\n");
     printf("--SDK Dump With GObjectArray Args--------------------------------------------------------\n");
     printf("  --sdku                              Dump SDK with GUObject\n");
     printf("  --gname <address>                   GNames Pointer Address\n");
@@ -93,6 +95,9 @@ int main(int argc, char *argv[]) {
         switch (c) {
             case 'l':
                 isLibDump = true;
+                break;
+            case 'k':
+                lib_name = optarg;
                 break;
             case 'r':
                 isRawDump = true;
